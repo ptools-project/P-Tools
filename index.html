@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101016">
+  <meta name="theme-color" content="#0b0a10">
+  <meta name="description" content="P-Tools — премиальные инструменты для продавцов Playerok.">
   <title>P-Tools — инструменты Playerok</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root{
-      --bg:#0d0d13;--panel:#15151e;--panel2:#1b1a25;--line:#2b2938;
-      --text:#f7f5fc;--muted:#a5a1b3;--purple:#8b4cf6;--purple2:#6428c9;
-      --lav:#c5a5ff;--green:#76e0ad;--radius:22px;
+      --bg:#0b0a10;--panel:#13121b;--panel2:#1a1724;--line:#30283d;
+      --text:#faf8ff;--muted:#a7a0b5;--purple:#914dff;--purple2:#6428c9;
+      --lav:#d0adff;--green:#76e0ad;--radius:22px;
     }
     *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(ellipse at 50% -20%,#2b1749 0,transparent 46%),var(--bg);color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+    body{margin:0;background:radial-gradient(ellipse at 50% -18%,#321653 0,transparent 48%),radial-gradient(ellipse at 100% 55%,#21133355,transparent 42%),var(--bg);color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:calc(94px + env(safe-area-inset-bottom))}
     button,input{font:inherit}
     button{cursor:pointer}
     .app{max-width:760px;margin:0 auto;padding:16px 16px 0}
@@ -22,32 +23,32 @@
     .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#b77cff,#6825d2);display:grid;place-items:center;box-shadow:0 8px 26px #7b39d655;font-weight:900;font-size:19px}
     .brand b{font-size:18px;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
     .avatar{width:40px;height:40px;border:1px solid #49405e;background:#211a30;border-radius:50%;display:grid;place-items:center;color:var(--lav);font-weight:700}
-    .hero{position:relative;overflow:hidden;padding:23px;border:1px solid #55328a;border-radius:26px;background:linear-gradient(120deg,#291348 0%,#4a2181 55%,#21153a 100%);box-shadow:0 14px 40px #0005;margin-bottom:22px}
+    .hero{position:relative;overflow:hidden;padding:25px 22px;border:1px solid #7042a6;border-radius:28px;background:radial-gradient(circle at 88% 10%,#a56aff55,transparent 34%),linear-gradient(125deg,#21102f 0%,#482078 52%,#21142f 100%);box-shadow:0 18px 48px #0008, inset 0 1px #ffffff18;margin-bottom:18px}
     .hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-65px;top:-85px;background:radial-gradient(circle,#c49aff66,transparent 68%)}
     .eyebrow{font-size:11px;color:#d9c4ff;text-transform:uppercase;letter-spacing:1.6px;font-weight:800}
-    .hero h1{font-size:29px;line-height:1.08;margin:9px 0 9px;max-width:390px;letter-spacing:-.7px}
+    .hero h1{font-size:30px;line-height:1.08;margin:11px 0 10px;max-width:390px;letter-spacing:-.9px}
     .hero p{margin:0;color:#e0d2f4;max-width:340px;font-size:13px}
     .hero-mark{position:absolute;right:22px;bottom:15px;font-size:76px;opacity:.22;transform:rotate(-12deg)}
     .hero-bottom{display:flex;gap:8px;margin-top:18px;position:relative;z-index:1}
     .pill{border:1px solid #ffffff25;background:#ffffff13;color:#fff;padding:7px 11px;border-radius:30px;font-size:11px;font-weight:700}
     .section-head{display:flex;align-items:end;justify-content:space-between;margin:24px 2px 12px}
-    .section-head h2{font-size:19px;margin:0;letter-spacing:-.3px}
+    .section-head h2{font-size:20px;margin:0;letter-spacing:-.45px}
     .section-head span{font-size:12px;color:var(--muted)}
-    .search{display:flex;align-items:center;gap:9px;padding:13px 15px;border:1px solid var(--line);border-radius:15px;background:#171720;margin-bottom:18px}
+    .search{display:flex;align-items:center;gap:10px;padding:14px 16px;border:1px solid #342b43;border-radius:17px;background:linear-gradient(145deg,#191722,#121119);margin-bottom:20px;box-shadow:0 8px 24px #0003}
     .search span{color:#aaa2bc;font-size:18px}.search input{width:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:14px}
     .categories{display:flex;gap:8px;overflow:auto;padding:1px 0 5px;scrollbar-width:none}.categories::-webkit-scrollbar{display:none}
     .cat{white-space:nowrap;border:1px solid var(--line);background:#171720;color:#c4c0ce;border-radius:30px;padding:9px 14px;font-size:12px;font-weight:700}
     .cat.active{background:#7136c8;border-color:#9c69ef;color:white;box-shadow:0 5px 18px #7538c844}
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .card{min-width:0;border:1px solid #292637;background:linear-gradient(155deg,#201b2b,#171720 70%);border-radius:19px;padding:14px;position:relative;overflow:hidden;transition:transform .15s,border-color .15s}
+    .card{min-width:0;border:1px solid #332a43;background:linear-gradient(155deg,#211a2d,#15131d 76%);border-radius:21px;padding:15px;position:relative;overflow:hidden;transition:transform .15s,border-color .15s;box-shadow:0 10px 24px #0003}
     .card:active{transform:scale(.985)}.card:before{content:"";position:absolute;right:-40px;top:-55px;width:130px;height:130px;background:#8b4cf622;filter:blur(16px);border-radius:50%}
-    .card-icon{height:60px;width:60px;border-radius:18px;background:linear-gradient(145deg,#43236b,#24183a);display:grid;place-items:center;font-size:29px;border:1px solid #68429a66;margin-bottom:12px;position:relative}
+    .card-icon{height:62px;width:62px;border-radius:19px;background:linear-gradient(145deg,#51277c,#241735);display:grid;place-items:center;font-size:29px;border:1px solid #8758b966;margin-bottom:13px;position:relative;box-shadow:inset 0 1px #ffffff18,0 8px 20px #0004}
     .card h3{font-size:15px;line-height:1.2;margin:0 0 6px;position:relative}
     .card p{font-size:12px;line-height:1.35;color:#b5b0c1;margin:0 0 14px;min-height:33px;position:relative}
     .card-foot{display:flex;align-items:center;justify-content:space-between;gap:5px;position:relative}
     .price{background:#f4efff;color:#211333;border-radius:30px;padding:7px 11px;font-weight:850;font-size:13px;white-space:nowrap}
     .rating{color:#e8c66c;font-size:11px;white-space:nowrap}
-    .tag{position:absolute;right:11px;top:11px;background:#2e2340;color:#d8bfff;border:1px solid #69469a;padding:4px 7px;border-radius:20px;font-size:9px;font-weight:800}
+    .tag{position:absolute;right:11px;top:11px;background:#2e2340;color:#decaff;border:1px solid #8055b0;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800}
     .empty{grid-column:1/-1;text-align:center;padding:35px 15px;color:var(--muted);background:var(--panel);border-radius:18px;border:1px solid var(--line)}
     .bottom{position:fixed;z-index:10;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min( calc(100% - 24px), 520px);display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:7px;background:#24222edb;border:1px solid #ffffff16;border-radius:23px;backdrop-filter:blur(18px);box-shadow:0 12px 35px #0009}
     .nav{border:0;background:transparent;color:#9e99ac;padding:8px 3px;border-radius:16px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}
@@ -86,8 +87,9 @@
         <div class="eyebrow">Экосистема продавца</div>
         <h1>Инструменты, которые работают на тебя</h1>
         <p>Полезные решения для управления продажами на Playerok — в одном месте.</p>
-        <div class="hero-bottom"><span class="pill">✦ P-Tools marketplace</span><span class="pill">Версия 0.1</span></div>
+        <div class="hero-bottom"><span class="pill">✦ P-Tools marketplace</span><span class="pill">Версия 0.3</span></div>
         <div class="hero-mark">✦</div>
+      <div class="hero-bottom" style="margin-top:14px"><span class="pill">● Инструменты продавца</span><span class="pill">⚡ Умная автоматизация</span></div>
       </div>
       <div class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Найти плагин или инструмент..."></div>
       <div class="section-head"><h2>Категории</h2><span>Выбери направление</span></div>
@@ -98,7 +100,7 @@
         <button class="cat" data-cat="Автоматизация">Автоматизация</button>
         <button class="cat" data-cat="Общение">Общение</button>
       </div>
-      <div class="section-head"><h2 id="listTitle">Популярные инструменты</h2><span id="countLabel">6 решений</span></div>
+      <div class="section-head"><h2 id="listTitle">Инструменты P-Tools</h2><span id="countLabel">6 решений</span></div>
       <div class="grid" id="productGrid"></div>
     </section>
 
@@ -126,19 +128,8 @@
         <div class="profile-row"><span>Активные лицензии</span><b>0</b></div>
       </div>
       <div class="notice">После запуска через Telegram здесь отобразятся данные профиля Telegram. Покупки и лицензии пока не подключены.</div>
-      <div class="section-head"><h2>Тарифы P-Tools</h2><span>Выбери срок</span></div>
-      <div class="billing-toggle" id="billingToggle"><button class="active" data-period="month">Месяц</button><button data-period="year">Год · выгоднее</button></div>
-      <div class="plan-card">
-        <div class="eyebrow">PRO</div><div class="plan-price" id="proPrice">299 ₽ <small>/ месяц</small></div>
-        <ul><li>Калькулятор прибыли</li><li>Шаблоны сообщений</li><li>Учёт товаров</li></ul>
-        <button class="primary plan-action" data-plan="PRO">Выбрать PRO</button>
-      </div>
-      <div class="plan-card featured">
-        <div class="eyebrow">ULTRA · БОЛЬШЕ ВОЗМОЖНОСТЕЙ</div><div class="plan-price" id="ultraPrice">599 ₽ <small>/ месяц</small></div>
-        <ul><li>Всё из PRO</li><li>Расширенная аналитика</li><li>Продвинутые инструменты</li><li>Приоритетная поддержка</li></ul>
-        <button class="primary plan-action" data-plan="ULTRA">Выбрать ULTRA</button>
-      </div>
-      <div class="notice" id="billingNote">Месячный тариф планируется с автоматическим продлением через Telegram Stars. Оплата пока не подключена.</div>
+      <div class="section-head"><h2>Мои инструменты</h2><span>Покупки отдельно</span></div>
+      <div class="detail"><div class="detail-icon">✦</div><h2>Покупай только нужное</h2><p>Каждый плагин P-Tools будет продаваться отдельно. Выбирай инструмент, срок доступа и подходящий вариант оплаты.</p><div class="feature">• Отдельная подписка на каждый плагин</div><div class="feature">• Месячный и годовой доступ</div><div class="feature">• Управление покупками в одном профиле</div><div class="notice">Покупки, лицензии и оплата пока находятся в разработке.</div></div>
     </section>
 
     <section class="page" id="help">
@@ -157,10 +148,10 @@
 
 <script>
 const products = [
+  {id:"dump",name:"Auto Dump",desc:"Мониторинг конкурентов и расчёт целевой цены.",cat:"Автоматизация",icon:"📉",price:"Скоро",rating:"NEW",status:"В разработке",features:["Поиск конкурентов по названию","Добавление предложений по прямым ссылкам","Учитывает все подходящие предложения","Ручной минимальный порог цены","История и уведомления об изменениях"],about:"Auto Dump поможет отслеживать подходящие предложения конкурентов и рассчитывать рекомендуемую цену с учётом заданного отступа и твоего минимального порога. Автоматическое изменение цены появится только после проверки разрешённого способа интеграции."},
   {id:"profit",name:"Profit Calculator",desc:"Считает прибыль с учётом комиссии и себестоимости.",cat:"Инструменты продавца",icon:"🧮",price:"Бесплатно",rating:"—",status:"Скоро",features:["Расчёт чистой прибыли","Учёт комиссии площадки","Расчёт наценки и маржи"],about:"Калькулятор поможет быстро понять, сколько ты зарабатываешь с каждой продажи. В первой версии расчёты будут вводиться вручную."},
   {id:"stock",name:"Stock Keeper",desc:"Удобный учёт цифровых товаров и остатков.",cat:"Инструменты продавца",icon:"📦",price:"Скоро",rating:"—",status:"Планируется",features:["Список товаров","Контроль остатков","История изменений"],about:"Инструмент для учёта собственных запасов. Не подключается к Playerok автоматически."},
   {id:"sales",name:"Sales Analytics",desc:"Статистика продаж, доходов и динамики.",cat:"Аналитика",icon:"📊",price:"Скоро",rating:"—",status:"Планируется",features:["Доходы за период","График продаж","Сводка по товарам"],about:"Панель аналитики для ручного учёта и импорта поддерживаемых данных."},
-  {id:"pricewatch",name:"Price Watch",desc:"Помогает отслеживать цены конкурентов.",cat:"Аналитика",icon:"👁️",price:"Скоро",rating:"—",status:"Исследуем",features:["Список отслеживаемых предложений","История цен","Уведомления об изменениях"],about:"Идея инструмента — мониторинг открытых данных с соблюдением правил Playerok и ограничений доступа."},
   {id:"templates",name:"Quick Replies",desc:"Библиотека быстрых ответов покупателям.",cat:"Общение",icon:"💬",price:"Бесплатно",rating:"—",status:"Скоро",features:["Сохранённые шаблоны","Категории ответов","Копирование одним нажатием"],about:"Собирай собственные шаблоны сообщений и копируй их в чат покупателя."},
   {id:"notify",name:"Order Alerts",desc:"Уведомления о событиях и задачах продавца.",cat:"Автоматизация",icon:"🔔",price:"Скоро",rating:"—",status:"Исследуем",features:["Настраиваемые уведомления","Напоминания","Персональные настройки"],about:"На первом этапе — напоминания и уведомления, которые не требуют доступа к аккаунту Playerok."}
 ];
@@ -192,15 +183,6 @@ document.getElementById("categories").addEventListener("click",e=>{
 document.getElementById("searchInput").addEventListener("input",render);
 document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 document.getElementById("backBtn").addEventListener("click",()=>showPage("catalog"));
-let billingPeriod="month";
-document.getElementById("billingToggle").addEventListener("click",e=>{
-  const b=e.target.closest("button[data-period]");if(!b)return;billingPeriod=b.dataset.period;
-  document.querySelectorAll("#billingToggle button").forEach(x=>x.classList.toggle("active",x===b));
-  document.getElementById("proPrice").innerHTML=billingPeriod==="month"?'299 ₽ <small>/ месяц</small>':'2 990 ₽ <small>/ год</small>';
-  document.getElementById("ultraPrice").innerHTML=billingPeriod==="month"?'599 ₽ <small>/ месяц</small>':'5 990 ₽ <small>/ год</small>';
-  document.getElementById("billingNote").textContent=billingPeriod==="month"?'Месячный тариф планируется с автоматическим продлением через Telegram Stars. Оплата пока не подключена.':'Годовой тариф планируется как разовая оплата Stars за 12 месяцев доступа, без автоматического продления. Оплата пока не подключена.';
-});
-document.querySelectorAll(".plan-action").forEach(b=>b.addEventListener("click",()=>{const msg="Тариф "+b.dataset.plan+", период: "+(billingPeriod==="month"?"месяц":"год")+". Оплата ещё не подключена.";if(tg?.showAlert)tg.showAlert(msg);else alert(msg);}));
 render();
 
 const tg=window.Telegram?.WebApp;
