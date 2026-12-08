@@ -316,6 +316,41 @@ render();
 renderProfile();
 
 const tg=window.Telegram?.WebApp;
+const PTOOLS_SUPABASE_URL="https://bwgtqkearujsghmdcfmw.supabase.co";
+const PTOOLS_SUPABASE_PUBLISHABLE_KEY="sb_publishable_Brpg_EhFtJHO6ilNvEc0pw_3i0VawRv";
+
+async function authenticateTelegram(){
+  const status=document.getElementById("accountStatus");
+  const profileId=document.getElementById("profileId");
+  if(!tg || !tg.initData){
+    status.textContent="Открой P-Tools через Telegram";
+    profileId.textContent="Нет данных Telegram-сеанса";
+    return;
+  }
+  status.textContent="Проверяем Telegram…";
+  try{
+    const response=await fetch(PTOOLS_SUPABASE_URL+"/functions/v1/ptools-api",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "apikey":PTOOLS_SUPABASE_PUBLISHABLE_KEY
+      },
+      body:JSON.stringify({initData:tg.initData})
+    });
+    const result=await response.json();
+    if(!response.ok || !result.success || !result.authenticated){
+      throw new Error(result.error||"Не удалось подтвердить Telegram");
+    }
+    status.textContent="Telegram подтверждён";
+    profileId.textContent=result.username?"@"+result.username:"Telegram ID: "+result.telegram_id;
+    document.getElementById("profileName").textContent=result.first_name||"Пользователь Telegram";
+    renderProfile();
+  }catch(error){
+    status.textContent="Ошибка авторизации";
+    profileId.textContent=error.message||"Не удалось связаться с сервером";
+  }
+}
+
 if(tg){
   tg.ready();tg.expand();
   const user=tg.initDataUnsafe?.user;
@@ -326,6 +361,7 @@ if(tg){
     document.getElementById("avatar").textContent=(user.first_name||"P").charAt(0).toUpperCase();
     renderProfile();
   }
+  authenticateTelegram();
 }
 </script>
 </body>
