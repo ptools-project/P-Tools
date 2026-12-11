@@ -304,7 +304,6 @@ function renderProfile(){
  history.innerHTML=licenses.length?licenses.slice().reverse().map(x=>`<div class="saved-item"><b>${escapeHtml(x.name)}</b><small>${new Date(x.createdAt).toLocaleString("ru-RU")} · ${x.status==="demo"?"Тестовая запись":"Покупка"} · ${escapeHtml(x.code)}</small></div>`).join(""):'<div class="hint">История покупок пока пуста.</div>';
 }
 document.getElementById("restorePurchases").addEventListener("click",()=>{renderProfile();notify("Показаны покупки, сохранённые на этом устройстве. Серверное восстановление будет доступно после подключения аккаунта и платёжной системы.")});
-document.getElementById("demoLicense").addEventListener("click",()=>{const items=getLicenses();if(items.some(x=>x.status==="demo"&&x.productId==="dump")){notify("Тестовая лицензия Auto Dump уже добавлена.");return;}items.push({productId:"dump",name:"Auto Dump",code:"DEMO-"+Math.random().toString(36).slice(2,8).toUpperCase(),createdAt:new Date().toISOString(),status:"demo"});setLicenses(items);renderProfile();notify("Добавлена тестовая запись. Это не покупка и не открывает платный доступ.")});
 function notify(msg){const tg=window.Telegram?.WebApp;if(tg?.showAlert)tg.showAlert(msg);else alert(msg)}
 document.getElementById("categories").addEventListener("click",e=>{
   const b=e.target.closest(".cat");if(!b)return;
