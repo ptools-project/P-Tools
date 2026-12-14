@@ -4,98 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0a10">
-  <meta name="application-version" content="1.5">
+  <meta name="application-version" content="1.6">
   <meta name="description" content="P-Tools — премиальные инструменты для продавцов Playerok.">
-  <title>P-Tools v1.5 — инструменты Playerok</title>
+  <title>P-Tools v1.6 — инструменты Playerok</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    :root{
-      --bg:#0b0a10;--panel:#13121b;--panel2:#1a1724;--line:#30283d;
-      --text:#faf8ff;--muted:#a7a0b5;--purple:#914dff;--purple2:#6428c9;
-      --lav:#d0adff;--green:#76e0ad;--radius:22px;
-    }
-    *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(ellipse at 50% -18%,#321653 0,transparent 48%),radial-gradient(ellipse at 100% 55%,#21133355,transparent 42%),var(--bg);color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:calc(94px + env(safe-area-inset-bottom))}
-    button,input{font:inherit}
-    button{cursor:pointer}
-    .app{max-width:760px;margin:0 auto;padding:16px 16px 0}
-    .top{display:flex;align-items:center;justify-content:space-between;margin:5px 2px 18px}
-    .brand{display:flex;align-items:center;gap:11px}
-    .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#b77cff,#6825d2);display:grid;place-items:center;box-shadow:0 8px 26px #7b39d655;font-weight:900;font-size:19px}
-    .brand b{font-size:18px;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
-    .avatar{width:40px;height:40px;border:1px solid #49405e;background:#211a30;border-radius:50%;display:grid;place-items:center;color:var(--lav);font-weight:700}
-    .hero{position:relative;overflow:hidden;padding:25px 22px;border:1px solid #7042a6;border-radius:28px;background:radial-gradient(circle at 88% 10%,#a56aff55,transparent 34%),linear-gradient(125deg,#21102f 0%,#482078 52%,#21142f 100%);box-shadow:0 18px 48px #0008, inset 0 1px #ffffff18;margin-bottom:18px}
-    .hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-65px;top:-85px;background:radial-gradient(circle,#c49aff66,transparent 68%)}
-    .eyebrow{font-size:11px;color:#d9c4ff;text-transform:uppercase;letter-spacing:1.6px;font-weight:800}
-    .hero h1{font-size:30px;line-height:1.08;margin:11px 0 10px;max-width:390px;letter-spacing:-.9px}
-    .hero p{margin:0;color:#e0d2f4;max-width:340px;font-size:13px}
-    .hero-mark{position:absolute;right:22px;bottom:15px;font-size:76px;opacity:.22;transform:rotate(-12deg)}
-    .hero-bottom{display:flex;gap:8px;margin-top:18px;position:relative;z-index:1}
-    .pill{border:1px solid #ffffff25;background:#ffffff13;color:#fff;padding:7px 11px;border-radius:30px;font-size:11px;font-weight:700}
-    .section-head{display:flex;align-items:end;justify-content:space-between;margin:24px 2px 12px}
-    .section-head h2{font-size:20px;margin:0;letter-spacing:-.45px}
-    .section-head span{font-size:12px;color:var(--muted)}
-    .search{display:flex;align-items:center;gap:10px;padding:14px 16px;border:1px solid #342b43;border-radius:17px;background:linear-gradient(145deg,#191722,#121119);margin-bottom:20px;box-shadow:0 8px 24px #0003}
-    .search span{color:#aaa2bc;font-size:18px}.search input{width:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:14px}
-    .categories{display:flex;gap:8px;overflow:auto;padding:1px 0 5px;scrollbar-width:none}.categories::-webkit-scrollbar{display:none}
-    .cat{white-space:nowrap;border:1px solid var(--line);background:#171720;color:#c4c0ce;border-radius:30px;padding:9px 14px;font-size:12px;font-weight:700}
-    .cat.active{background:#7136c8;border-color:#9c69ef;color:white;box-shadow:0 5px 18px #7538c844}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .card{min-width:0;border:1px solid #332a43;background:linear-gradient(155deg,#211a2d,#15131d 76%);border-radius:21px;padding:15px;position:relative;overflow:hidden;transition:transform .15s,border-color .15s;box-shadow:0 10px 24px #0003}
-    .card:active{transform:scale(.985)}.card:before{content:"";position:absolute;right:-40px;top:-55px;width:130px;height:130px;background:#8b4cf622;filter:blur(16px);border-radius:50%}
-    .card-icon{height:62px;width:62px;border-radius:19px;background:linear-gradient(145deg,#51277c,#241735);display:grid;place-items:center;font-size:29px;border:1px solid #8758b966;margin-bottom:13px;position:relative;box-shadow:inset 0 1px #ffffff18,0 8px 20px #0004}
-    .card h3{font-size:15px;line-height:1.2;margin:0 0 6px;position:relative}
-    .card p{font-size:12px;line-height:1.35;color:#b5b0c1;margin:0 0 14px;min-height:33px;position:relative}
-    .card-foot{display:flex;align-items:center;justify-content:space-between;gap:5px;position:relative}
-    .price{background:#f4efff;color:#211333;border-radius:30px;padding:7px 11px;font-weight:850;font-size:13px;white-space:nowrap}
-    .rating{color:#e8c66c;font-size:11px;white-space:nowrap}
-    .tag{position:absolute;right:11px;top:11px;background:#2e2340;color:#decaff;border:1px solid #8055b0;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800}
-    .empty{grid-column:1/-1;text-align:center;padding:35px 15px;color:var(--muted);background:var(--panel);border-radius:18px;border:1px solid var(--line)}
-    .bottom{position:fixed;z-index:10;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min( calc(100% - 24px), 520px);display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:7px;background:#24222edb;border:1px solid #ffffff16;border-radius:23px;backdrop-filter:blur(18px);box-shadow:0 12px 35px #0009}
-    .nav{border:0;background:transparent;color:#9e99ac;padding:8px 3px;border-radius:16px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}
-    .nav .ico{font-size:19px;line-height:1}.nav.active{background:linear-gradient(140deg,#8e4cf3,#642ac5);color:white;box-shadow:0 5px 18px #7136c855}
-    .page{display:none}.page.active{display:block}
-    .back{border:0;background:transparent;color:#cbb4f4;padding:8px 0;font-weight:700}
-    .detail{background:linear-gradient(145deg,#241a34,#171720);border:1px solid #49345f;border-radius:23px;padding:20px;margin-top:10px}
-    .detail-icon{font-size:52px;margin:10px 0}.detail h2{font-size:24px;margin:4px 0}.detail p{color:#c0bacb;font-size:14px}
-    .feature{padding:10px 0;border-top:1px solid #ffffff12;color:#ddd7e8;font-size:13px}
-    .primary{width:100%;border:0;border-radius:14px;padding:14px;background:linear-gradient(110deg,#9b5bff,#6a2dc7);color:white;font-weight:800;margin-top:15px;box-shadow:0 8px 22px #7836d344}
-    .notice{border:1px solid #55436e;background:#241d30;color:#cfc2e4;padding:12px;border-radius:14px;font-size:12px;margin-top:12px}
-    .profile-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
-    .profile-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #ffffff12;color:#c9c4d2;font-size:13px}.profile-row:last-child{border:0}
-    .muted{color:var(--muted)}
-
-    .billing-toggle{display:flex;gap:6px;padding:5px;background:#111019;border:1px solid var(--line);border-radius:14px;margin:12px 0}
-    .billing-toggle button{flex:1;border:0;border-radius:10px;padding:10px 6px;background:transparent;color:var(--muted);font-size:12px;font-weight:800}
-    .billing-toggle button.active{background:linear-gradient(120deg,#8b4cf6,#6428c9);color:white}
-    .plan-card{background:linear-gradient(145deg,#21192e,#171720);border:1px solid #513477;border-radius:18px;padding:16px;margin-top:12px}
-    .plan-card.featured{border-color:#9b69e8;box-shadow:0 8px 26px #7435c522}
-    .plan-price{font-size:25px;font-weight:900;margin:8px 0 3px}.plan-price small{font-size:12px;color:var(--muted);font-weight:500}
-    .plan-card ul{padding-left:18px;color:#c9c3d3;font-size:12px;line-height:1.8;margin:12px 0}
-    .dump-wrap{display:grid;gap:12px;margin-top:12px}
-    .dump-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-    .stat{background:#171420;border:1px solid #382b4a;border-radius:16px;padding:13px}
-    .stat small{display:block;color:var(--muted);font-size:11px}.stat b{display:block;font-size:21px;margin-top:3px}
-    .dump-panel{background:linear-gradient(145deg,#211a2d,#15131d);border:1px solid #3c2c50;border-radius:19px;padding:15px}
-    .dump-panel h3{margin:0 0 11px;font-size:15px}
-    .field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:#d7c9e8;font-weight:700}
-    .field input,.field textarea,.field select{width:100%;border:1px solid #40334f;border-radius:12px;background:#100e16;color:var(--text);padding:12px;outline:none;font-size:14px}
-    .field textarea{min-height:84px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#9b69e8}
-    .seg{display:flex;gap:6px;background:#100e16;border:1px solid #3a2d49;border-radius:13px;padding:4px}
-    .seg button{flex:1;border:0;border-radius:9px;padding:9px 5px;background:transparent;color:var(--muted);font-size:12px;font-weight:800}
-    .seg button.active{background:linear-gradient(120deg,#8b4cf6,#6428c9);color:white}
-    .hint{font-size:11px;color:var(--muted);line-height:1.45}.dump-actions{display:flex;gap:8px}.secondary{flex:1;border:1px solid #4b3b60;background:#211a2d;color:#e8dcf7;border-radius:12px;padding:12px;font-weight:800}
-    .result{border:1px solid #5b3b7c;background:#241832;border-radius:15px;padding:14px;margin-top:10px}.result strong{font-size:25px;display:block;color:#e0c7ff}
-    .saved-item{border-top:1px solid #ffffff12;padding:11px 0}.saved-item:first-child{border-top:0}.saved-item b{display:block}.saved-item small{color:var(--muted)}
-    .checkline{display:flex;align-items:center;gap:9px;color:#ddd5e8;font-size:13px}.checkline input{accent-color:#914dff;width:17px;height:17px}
-    @media(min-width:600px){.app{padding-top:24px}.grid{gap:15px}.card{padding:17px}.hero h1{font-size:36px}}
-    .monitor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
-    .monitor-tile{background:#171420;border:1px solid #382b4a;border-radius:14px;padding:12px;min-width:0}
-    .monitor-tile b{display:block;font-size:13px;margin-bottom:4px}.monitor-tile small{color:var(--muted);font-size:11px}
-    .status-line{display:flex;align-items:center;gap:8px;font-size:12px;color:#e5d9f4;margin-top:10px}
-    .status-dot{width:8px;height:8px;border-radius:50%;background:#d5a64a;display:inline-block;flex:none}
-    .subtle{font-size:11px;color:var(--muted);line-height:1.5}
-  </style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="app">
@@ -110,7 +23,7 @@
         <div class="eyebrow">Экосистема продавца</div>
         <h1>Инструменты, которые работают на тебя</h1>
         <p>Полезные решения для управления продажами на Playerok — в одном месте.</p>
-        <div class="hero-bottom"><span class="pill">✦ P-Tools marketplace</span><span class="pill">Версия 1.5</span></div>
+        <div class="hero-bottom"><span class="pill">✦ P-Tools marketplace</span><span class="pill">Версия 1.6</span></div>
         <div class="hero-mark">✦</div>
       <div class="hero-bottom" style="margin-top:14px"><span class="pill">● Инструменты продавца</span><span class="pill">⚡ Умная автоматизация</span></div>
       </div>
@@ -176,194 +89,13 @@
   <button class="nav" data-page="profile"><span class="ico">♙</span>Профиль</button>
 </nav>
 
-<script>
-const products = [
-  {id:"dump",name:"Auto Dump",desc:"Ручной расчёт рекомендуемой цены и учёт предложений конкурентов.",cat:"Автоматизация",icon:"📉",price:"299 ₽",rating:"ДОСТУПЕН ПОСЛЕ ЗАПУСКА",status:"Подготовка к запуску",features:["Ручной ввод цен и предложений конкурентов","Расчёт цены с учётом отступа","Настройка минимальной цены","Сохранение товаров и истории на устройстве","Экспорт данных в CSV"],about:"Текущая версия позволяет вручную добавлять цены конкурентов, рассчитывать рекомендуемую цену, сохранять товары и историю на этом устройстве и экспортировать данные. Автоматический сбор цен, фоновые проверки, уведомления и изменение предложений на Playerok пока не подключены."},
-  {id:"profit",name:"Profit Calculator",desc:"Расчёт прибыли с учётом комиссии и себестоимости.",cat:"Инструменты продавца",icon:"🧮",price:"Скоро",rating:"—",status:"Скоро",features:["Расчёт чистой прибыли","Учёт комиссии площадки","Расчёт наценки и маржи"],about:"Profit Calculator находится в разработке. Продажа и активация пока недоступны."},
-  {id:"stock",name:"Stock Keeper",desc:"Удобный учёт цифровых товаров и остатков.",cat:"Инструменты продавца",icon:"📦",price:"Скоро",rating:"—",status:"Планируется",features:["Список товаров","Контроль остатков","История изменений"],about:"Инструмент для учёта собственных запасов. Не подключается к Playerok автоматически."},
-  {id:"sales",name:"Sales Analytics",desc:"Статистика продаж, доходов и динамики.",cat:"Аналитика",icon:"📊",price:"Скоро",rating:"—",status:"Планируется",features:["Доходы за период","График продаж","Сводка по товарам"],about:"Панель аналитики для ручного учёта и импорта поддерживаемых данных."},
-  {id:"templates",name:"Quick Replies",desc:"Библиотека быстрых ответов покупателям.",cat:"Общение",icon:"💬",price:"Скоро",rating:"—",status:"Скоро",features:["Сохранённые шаблоны","Категории ответов","Копирование одним нажатием"],about:"Собирай собственные шаблоны сообщений и копируй их в чат покупателя."},
-  {id:"notify",name:"Order Alerts",desc:"Уведомления о событиях и задачах продавца.",cat:"Автоматизация",icon:"🔔",price:"Скоро",rating:"—",status:"Исследуем",features:["Настраиваемые уведомления","Напоминания","Персональные настройки"],about:"На первом этапе — напоминания и уведомления, которые не требуют доступа к аккаунту Playerok."}
-];
-let activeCategory="Все";
-const grid=document.getElementById("productGrid");
-function render(){
-  const q=document.getElementById("searchInput").value.trim().toLowerCase();
-  const shown=products.filter(p=>(activeCategory==="Все"||p.cat===activeCategory)&&(`${p.name} ${p.desc} ${p.cat}`).toLowerCase().includes(q));
-  grid.innerHTML=shown.length?shown.map(p=>`<article class="card" data-id="${p.id}"><span class="tag">${p.status}</span><div class="card-icon">${p.icon}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="card-foot"><span class="price">${p.price}</span><span class="rating">✦ ${p.rating}</span></div></article>`).join(""):`<div class="empty">Ничего не найдено. Попробуй изменить запрос.</div>`;
-  document.getElementById("countLabel").textContent=`${shown.length} решений`;
-  grid.querySelectorAll(".card").forEach(card=>card.addEventListener("click",()=>openProduct(card.dataset.id)));
-}
-function showPage(id){
-  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
-  document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-function openProduct(id){
-  const p=products.find(x=>x.id===id); if(!p)return;
-  if(id==="dump"){renderDump();showPage("detailPage");return;}
-  document.getElementById("detailContent").innerHTML=`<div class="detail"><div class="eyebrow">${p.cat}</div><div class="detail-icon">${p.icon}</div><h2>${p.name}</h2><p>${p.about}</p><div class="feature">Статус: <b>${p.status}</b></div>${p.features.map(x=>`<div class="feature">✦ ${x}</div>`).join("")}<button class="primary" id="productAction">Скоро</button><div class="notice">Каждый плагин будет продаваться отдельно с бессрочной лицензией. Оплата и выдача настоящей лицензии подключаются после запуска серверной части и Platega.</div></div>`;
-  document.getElementById("productAction").addEventListener("click",()=>{const tg=window.Telegram?.WebApp;if(tg?.showAlert)tg.showAlert("Этот инструмент пока находится в разработке.");else alert("Этот инструмент пока находится в разработке.");});
-  showPage("detailPage");
-}
-function getDumpItems(){try{return JSON.parse(localStorage.getItem("ptools_dump_items")||"[]")}catch(e){return []}}
-function saveDumpItems(items){localStorage.setItem("ptools_dump_items",JSON.stringify(items))}
-function renderDump(){
- const items=getDumpItems();
- let mode="both",loadedId=null,lastCalc=null;
- const money=n=>Number(n||0).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2});
- const pricesToText=a=>(a||[]).join("\n");
- const historyHtml=x=>(x.history||[]).length?x.history.slice().reverse().map(h=>`${new Date(h.at).toLocaleString("ru-RU")} — конкурент: ${money(h.lowest)} ₽ → рекомендация: ${money(h.target)} ₽`).join("<br>"):'История пока пуста.';
- const savedHtml=items.length?items.map((x,i)=>`<div class="saved-item" style="display:grid;gap:8px"><b>${escapeHtml(x.name||"Без названия")}</b><small>Минимум: ${money(x.min)} ₽ · Отступ: ${money(x.diff)} ₽ · Цен конкурентов: ${(x.competitorPrices||[]).length}</small><div class="dump-actions"><button class="secondary" type="button" data-load="${i}">Открыть / изменить</button><button class="secondary" type="button" data-history="${i}">История</button><button class="secondary" type="button" data-delete="${i}" style="border-color:#75404b;color:#ffb5c0">Удалить</button></div><div id="dumpHistory${i}" class="hint" style="display:none">${historyHtml(x)}</div></div>`).join(""):'<div class="hint">Пока нет сохранённых товаров на этом устройстве.</div>';
- document.getElementById("detailContent").innerHTML=`<div class="eyebrow">Автоматизация · P-Tools</div><div class="detail"><div class="detail-icon">📉</div><h2>Auto Dump</h2><p>Управление товарами, сохранёнными ценами и локальной историей расчётов.</p><div class="dump-stats"><div class="stat"><small>Мои товары</small><b>${items.length}</b></div><div class="stat"><small>Сохранённые цены</small><b>${items.reduce((n,x)=>n+(x.competitorPrices||[]).length,0)}</b></div></div><div class="notice">Версия 1.5. Это текущая версия инструмента для ручного расчёта. Автоматический сбор данных, фоновые проверки, уведомления и изменение лотов на Playerok пока не подключены. Не вводи пароли, cookies или токены Playerok.</div></div>
- <div class="dump-wrap"><div class="dump-panel"><h3 id="dumpFormTitle">Добавить товар</h3><div class="field"><label for="dumpOwnUrl">Ссылка на твоё предложение</label><input id="dumpOwnUrl" type="url" placeholder="https://playerok.com/..." autocomplete="url"></div><div class="field"><label for="dumpName">Название товара</label><input id="dumpName" placeholder="Например, Telegram Stars 100"></div><div class="field"><label>Добавление конкурентов</label><div class="seg" id="dumpMode"><button type="button" data-mode="search">Поиск</button><button type="button" data-mode="links">Ссылки</button><button type="button" data-mode="both" class="active">Оба</button></div></div><div class="field" id="dumpSearchField"><label for="dumpSearch">Поисковый запрос</label><input id="dumpSearch" placeholder="Название или характеристики товара"><small class="hint">Поиск выполняется на сайте вручную. Скопируй запрос, открой Playerok и перенеси подходящие предложения сюда.</small><div class="dump-actions"><button class="secondary" id="dumpCopySearch" type="button">Скопировать запрос</button><button class="secondary" id="dumpOpenPlayerok" type="button">Открыть Playerok</button></div></div><div class="field" id="dumpLinksField"><label for="dumpLinks">Ссылки конкурентов</label><textarea id="dumpLinks" placeholder="Вставь ссылки, каждую с новой строки"></textarea></div><div class="field"><label for="dumpOffers">Найденные предложения конкурентов</label><textarea id="dumpOffers" placeholder="Каждое предложение с новой строки:\n430 | https://playerok.com/... | Название товара | подходит\n470 | https://playerok.com/... | Название товара | подходит"></textarea><small class="hint">Формат: цена | ссылка | название | статус. Строки со статусом «не подходит» или «неактивно» не учитываются.</small></div>
- <div class="dump-panel"><h3>Режим изменения цены</h3><div class="field"><label>Как Auto Dump должен менять цену?</label><div class="seg" id="dumpPriceMode"><button type="button" data-price-mode="confirm" class="active">С подтверждением</button><button type="button" data-price-mode="auto">Автоматически</button></div><small class="hint">В режиме подтверждения продавец одобряет каждое изменение. В автоматическом режиме изменение будет выполняться без отдельного подтверждения — после подключения поддерживаемой интеграции.</small></div><div class="notice" id="dumpPriceModeNote">Сейчас выбран безопасный режим: сначала предложение новой цены, затем подтверждение продавца.</div></div>
- <div class="field"><label for="dumpFrequency">Желаемая частота проверки</label><select id="dumpFrequency"><option value="15">Каждые 15 минут</option><option value="30" selected>Каждые 30 минут</option><option value="60">Каждый час</option><option value="360">Каждые 6 часов</option><option value="1440">Раз в сутки</option></select><small class="hint">Это сохранённая настройка. Фоновая проверка ещё не подключена.</small></div>
- <label class="checkline"><input id="dumpAlerts" type="checkbox" checked> Уведомлять при изменении цены (после подключения сервера)</label></div>
- <div class="dump-panel"><h3>Правила цены</h3><div class="field"><label for="dumpDiff">Отступ ниже самой низкой цены (₽)</label><input id="dumpDiff" type="number" min="0" step="0.01" value="5"></div><div class="field"><label for="dumpMin">Твоя минимальная цена (₽)</label><input id="dumpMin" type="number" min="0" step="0.01" placeholder="Например, 400"></div><div class="field"><label for="dumpCompetitorPrices">Цены конкурентов (₽)</label><textarea id="dumpCompetitorPrices" placeholder="Введи цены, каждую с новой строки&#10;500&#10;430&#10;470"></textarea></div><div class="hint">Для записи в историю сначала нажми «Рассчитать», затем сохрани товар.</div><div class="result" id="dumpResult" aria-live="polite">Введи цены конкурентов и нажми «Рассчитать».</div><div class="dump-actions"><button class="secondary" id="dumpCalc" type="button">Рассчитать</button><button class="primary" id="dumpSave" type="button" style="margin:0">Сохранить товар</button></div><button class="secondary" id="dumpNew" type="button" style="width:100%;margin-top:8px;display:none">Отменить редактирование</button></div>
- <div class="dump-panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Мои товары и история</h3><button class="secondary" id="dumpExport" type="button" style="flex:0 0 auto">Экспорт CSV</button></div><div id="dumpSaved" style="margin-top:10px">${savedHtml}</div></div>
- <div class="dump-panel"><h3>Мониторинг и уведомления</h3><div id="dumpMonitorOverview"></div><div class="notice">Настройки частоты и уведомлений сохраняются на этом устройстве. Серверный мониторинг, фоновые проверки и push-уведомления пока не подключены — приложение не проверяет Playerok автоматически.</div></div>
- <div class="dump-panel"><h3>Auto Dump — 299 ₽</h3><div class="profile-row"><span>Модель продажи</span><b>Разовая покупка</b></div><div class="profile-row"><span>Срок лицензии</span><b>Бессрочно</b></div><div class="profile-row"><span>Статус</span><b>Подготовка к запуску</b></div><p class="subtle">Оплата через Platega и автоматическая выдача лицензии ещё не подключены. Купить плагин сейчас нельзя. Кнопка покупки появится после согласования проекта и настройки платёжного API.</p><button class="secondary" type="button" onclick="showPage('help')">Связаться с поддержкой</button></div></div>`;
- const priceModeBox=document.getElementById("dumpPriceMode");
- const updatePriceModeNote=()=>{const v=priceModeBox.querySelector("button.active")?.dataset.priceMode||"confirm";document.getElementById("dumpPriceModeNote").textContent=v==="auto"?"Выбран автоматический режим. Он сохранён как настройка, но фактическое изменение лотов не работает до подключения и проверки интеграции Playerok.":"Сейчас выбран безопасный режим: сначала предложение новой цены, затем подтверждение продавца.";};
- priceModeBox.addEventListener("click",e=>{const b=e.target.closest("button[data-price-mode]");if(!b)return;priceModeBox.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));updatePriceModeNote();});
- updatePriceModeNote();
- const modeBox=document.getElementById("dumpMode");
- modeBox.addEventListener("click",e=>{const b=e.target.closest("button[data-mode]");if(!b)return;mode=b.dataset.mode;modeBox.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("dumpSearchField").style.display=mode==="links"?"none":"grid";document.getElementById("dumpLinksField").style.display=mode==="search"?"none":"grid";});
- const monitorOverview=document.getElementById("dumpMonitorOverview");
- monitorOverview.innerHTML=items.length?`<div class="monitor-grid">${items.map(x=>`<div class="monitor-tile"><b>${escapeHtml(x.name||"Без названия")}</b><small>Проверка: ${x.monitoring?.frequency||30} мин · Уведомления: ${x.monitoring?.alerts===false?"выключены":"включены"}</small><div class="status-line"><i class="status-dot"></i> Ожидает подключения сервера</div></div>`).join("")}</div>`:'<p class="hint">Сначала добавь товар — его настройки мониторинга появятся здесь.</p>';
- function parsePrices(){return document.getElementById("dumpCompetitorPrices").value.split(/[\n,;]+/).map(x=>Number(x.trim().replace(",","."))).filter(x=>Number.isFinite(x)&&x>0)}
- document.getElementById("dumpCopySearch").addEventListener("click",async()=>{const q=document.getElementById("dumpSearch").value.trim()||document.getElementById("dumpName").value.trim();if(!q){notify("Сначала введи название или поисковый запрос.");return;}try{await navigator.clipboard.writeText(q);notify("Запрос скопирован. Открой Playerok и вставь его в поиск.");}catch(e){document.getElementById("dumpSearch").value=q;document.getElementById("dumpSearch").select();notify("Выдели запрос и скопируй его вручную.");}});
- document.getElementById("dumpOpenPlayerok").addEventListener("click",()=>{const tg=window.Telegram?.WebApp;if(tg?.openLink)tg.openLink("https://playerok.com/");else window.open("https://playerok.com/","_blank","noopener");});
- function parseOffers(){return document.getElementById("dumpOffers").value.split(/\n+/).map(line=>line.trim()).filter(Boolean).map(line=>{const parts=line.split("|").map(x=>x.trim()),price=Number((parts[0]||"").replace(",",".")),status=(parts[3]||"").toLowerCase();return {price,url:parts[1]||"",name:parts[2]||"",status,valid:!/(не подходит|неактивно|закрыто|удалено)/i.test(status)}}).filter(x=>x.valid&&Number.isFinite(x.price)&&x.price>0);}
- document.getElementById("dumpCalc").addEventListener("click",()=>{
-  const offerRows=parseOffers(),prices=[...parsePrices(),...offerRows.map(x=>x.price)],d=Number(document.getElementById("dumpDiff").value),m=Number(document.getElementById("dumpMin").value),out=document.getElementById("dumpResult");
-  if(!prices.length||!Number.isFinite(d)||d<0||!Number.isFinite(m)||m<=0){out.textContent="Введи хотя бы одну положительную цену конкурента, минимальную цену и неотрицательный отступ.";return;}
-  const lowest=Math.min(...prices),raw=lowest-d,target=Math.max(raw,m);
-  lastCalc={lowest,target,count:prices.length,at:new Date().toISOString(),prices,offerCount:offerRows.length};
-  out.innerHTML=`<small>Подходящих предложений: ${offerRows.length}</small><small>Всего учтено цен: ${prices.length}</small><small>Самая низкая цена: ${money(lowest)} ₽</small><small>После отступа: ${money(raw)} ₽</small><strong>${money(target)} ₽</strong><small>${raw<m?"Применён твой минимальный порог.":"Расчёт по самой низкой цене."}</small>`;
- });
- document.getElementById("dumpSave").addEventListener("click",()=>{
-  const name=document.getElementById("dumpName").value.trim(),url=document.getElementById("dumpOwnUrl").value.trim(),min=Number(document.getElementById("dumpMin").value),diff=Number(document.getElementById("dumpDiff").value),search=document.getElementById("dumpSearch")?.value.trim()||"",links=document.getElementById("dumpLinks")?.value.trim()||"",competitorPrices=parsePrices(),competitorOffers=document.getElementById("dumpOffers")?.value.trim()||"",monitoring={frequency:Number(document.getElementById("dumpFrequency").value)||30,alerts:document.getElementById("dumpAlerts").checked,priceMode:document.querySelector("#dumpPriceMode button.active")?.dataset.priceMode||"confirm"};
-  if(!name||!url||!Number.isFinite(min)||min<=0||!Number.isFinite(diff)||diff<0||(mode!=="links"&&!search)||(mode!=="search"&&!links)){notify("Заполни название, ссылку, минимум и выбранный способ добавления конкурентов.");return;}
-  if(!/^https:\/\//i.test(url)){notify("Ссылка на свой товар должна начинаться с https://");return;}
-  const list=getDumpItems();let item;
-  if(loadedId!==null&&list[loadedId]){item=list[loadedId];Object.assign(item,{name,url,min,diff,mode,search,links,competitorPrices,competitorOffers,monitoring,updated:new Date().toISOString()});}
-  else{item={name,url,min,diff,mode,search,links,competitorPrices,competitorOffers,monitoring,history:[],created:new Date().toISOString()};list.push(item);loadedId=list.length-1;}
-  item.competitorPrices=competitorPrices;
-  if(lastCalc){item.history=item.history||[];item.history.push(lastCalc);item.lastRecommended=lastCalc.target;}
-  saveDumpItems(list);notify("Товар и изменения сохранены на этом устройстве.");renderDump();
- });
- document.getElementById("dumpNew").addEventListener("click",()=>renderDump());
- function buildDumpCsv(){
-  const all=getDumpItems();
-  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
-  const rows=[["Название","Ссылка","Минимум ₽","Отступ ₽","Режим","Поиск","Ссылки конкурентов","Предложения конкурентов","Цены конкурентов","Последняя рекомендация ₽","История","Частота проверки, мин","Уведомления","Режим изменения цены"]];
-  all.forEach(x=>rows.push([x.name,x.url,x.min,x.diff,x.mode,x.search,x.links,x.competitorOffers||"",(x.competitorPrices||[]).join("; "),x.lastRecommended,(x.history||[]).map(h=>`${h.at}: минимум конкурента ${h.lowest}, рекомендация ${h.target}`).join(" | "),x.monitoring?.frequency||30,x.monitoring?.alerts===false?"нет":"да",x.monitoring?.priceMode==="auto"?"Автоматически":"С подтверждением"]));
-  return "\uFEFF"+rows.map(r=>r.map(q).join(";")).join("\r\n");
- }
- document.getElementById("dumpExport").addEventListener("click",async()=>{
-  const all=getDumpItems();if(!all.length){notify("Пока нечего экспортировать.");return;}
-  const csv=buildDumpCsv(),filename="P-Tools-tovary.csv",file=new File([csv],filename,{type:"text/csv;charset=utf-8"});
-  try{
-   if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-    await navigator.share({files:[file],title:"Экспорт P-Tools",text:"Мои товары и история Auto Dump"});
-    notify("Меню отправки открыто. Выбери «Сохранить в Файлы» или нужное приложение.");return;
-   }
-  }catch(err){if(err&&err.name==="AbortError")return;}
-  let panel=document.getElementById("dumpShareFallback");
-  if(!panel){panel=document.createElement("div");panel.id="dumpShareFallback";panel.className="dump-panel";panel.innerHTML='<h3>Экспорт для iPhone</h3><p class="hint">В этой версии Telegram нет передачи CSV через системное меню. Скопируй содержимое и сохрани его в приложении «Файлы» или заметках.</p><div class="field"><textarea id="dumpCsvText" readonly style="min-height:150px"></textarea></div><button class="primary" id="dumpCopyCsv" type="button">Скопировать CSV</button><button class="secondary" id="dumpDownloadCsv" type="button" style="width:100%;margin-top:8px">Попробовать скачать файл</button>';
-   document.getElementById("dumpSaved").parentElement.appendChild(panel);
-   document.getElementById("dumpCopyCsv").addEventListener("click",async()=>{const ta=document.getElementById("dumpCsvText");try{await navigator.clipboard.writeText(ta.value);notify("CSV скопирован. Вставь его в текстовый редактор и сохрани как P-Tools-tovary.csv.");}catch(e){ta.focus();ta.select();const ok=document.execCommand("copy");notify(ok?"CSV скопирован. Вставь его в текстовый редактор и сохрани как P-Tools-tovary.csv.":"Выдели текст вручную и скопируй его.");}});
-   document.getElementById("dumpDownloadCsv").addEventListener("click",()=>{const b=new Blob([document.getElementById("dumpCsvText").value],{type:"text/csv;charset=utf-8;"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);notify("Если загрузка не началась, используй кнопку копирования CSV.");});
-  }
-  document.getElementById("dumpCsvText").value=csv;
-  panel.scrollIntoView({behavior:"smooth",block:"start"});
-  notify("Системная отправка файла недоступна в этом окне Telegram. Ниже появился резервный способ экспорта.");
- });
- document.getElementById("dumpSaved").addEventListener("click",e=>{
-  const load=e.target.closest("[data-load]"),hist=e.target.closest("[data-history]"),del=e.target.closest("[data-delete]");
-  if(hist){const box=document.getElementById("dumpHistory"+hist.dataset.history);if(box)box.style.display=box.style.display==="none"?"block":"none";return;}
-  if(del){const idx=Number(del.dataset.delete),list=getDumpItems(),item=list[idx];if(!item)return;const ok=window.confirm(`Удалить товар «${item.name||"Без названия"}» вместе с его историей? Это действие нельзя отменить.`);if(!ok)return;list.splice(idx,1);saveDumpItems(list);notify("Товар удалён.");renderDump();return;}
-  if(!load)return;const idx=Number(load.dataset.load),item=getDumpItems()[idx];if(!item)return;loadedId=idx;
-  document.getElementById("dumpFormTitle").textContent="Редактировать товар";document.getElementById("dumpName").value=item.name||"";document.getElementById("dumpOwnUrl").value=item.url||"";document.getElementById("dumpDiff").value=item.diff??5;document.getElementById("dumpMin").value=item.min??"";document.getElementById("dumpCompetitorPrices").value=pricesToText(item.competitorPrices||[]);document.getElementById("dumpSearch").value=item.search||"";document.getElementById("dumpLinks").value=item.links||"";document.getElementById("dumpOffers").value=item.competitorOffers||"";document.getElementById("dumpFrequency").value=String(item.monitoring?.frequency||30);document.getElementById("dumpAlerts").checked=item.monitoring?.alerts!==false;priceModeBox.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x.dataset.priceMode===(item.monitoring?.priceMode||"confirm")));updatePriceModeNote();mode=item.mode||"both";modeBox.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x.dataset.mode===mode));document.getElementById("dumpSearchField").style.display=mode==="links"?"none":"grid";document.getElementById("dumpLinksField").style.display=mode==="search"?"none":"grid";document.getElementById("dumpSave").textContent="Обновить товар";document.getElementById("dumpNew").style.display="block";lastCalc=null;notify("Товар загружен. Измени данные; для новой записи в истории сначала нажми «Рассчитать», затем «Обновить товар».");
- });
-}
-function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function currentAccountKey(){const u=window.Telegram?.WebApp?.initDataUnsafe?.user;return u?.id?String(u.id):"guest-device"}
-function licenseStorageKey(){return "ptools_licenses_v1_"+currentAccountKey()}
-function getLicenses(){try{return JSON.parse(localStorage.getItem(licenseStorageKey())||"[]")}catch(e){return []}}
-function setLicenses(items){localStorage.setItem(licenseStorageKey(),JSON.stringify(items))}
-function renderProfile(){
- const licenses=getLicenses();
- const list=document.getElementById("licenseList"),history=document.getElementById("purchaseHistory");
- document.getElementById("purchaseCount").textContent=licenses.length;
- document.getElementById("licenseCount").textContent=licenses.filter(x=>x.status==="demo").length+licenses.filter(x=>x.status==="active").length;
- // Статус аккаунта обновляется только функцией authenticateTelegram(), чтобы renderProfile() не затирала результат серверной проверки.
- list.innerHTML=licenses.length?licenses.map((x,i)=>`<div class="saved-item"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${escapeHtml(x.name)}</b><span class="tag" style="position:static">${x.status==="demo"?"ТЕСТ":"АКТИВНА"}</span></div><small>Лицензия: ${escapeHtml(x.code)} · Куплено: ${new Date(x.createdAt).toLocaleDateString("ru-RU")}</small><div class="profile-row"><span>Срок действия</span><b>Навсегда</b></div><div class="subtle">${x.status==="demo"?"Демонстрационная запись. Не предоставляет доступ к платным функциям.":"Подтверждённая лицензия."}</div></div>`).join(""):'<div class="empty">Пока нет покупок. Приобретённые плагины появятся здесь.</div>';
- history.innerHTML=licenses.length?licenses.slice().reverse().map(x=>`<div class="saved-item"><b>${escapeHtml(x.name)}</b><small>${new Date(x.createdAt).toLocaleString("ru-RU")} · ${x.status==="demo"?"Тестовая запись":"Покупка"} · ${escapeHtml(x.code)}</small></div>`).join(""):'<div class="hint">История покупок пока пуста.</div>';
-}
-document.getElementById("restorePurchases").addEventListener("click",()=>{renderProfile();notify("Показаны покупки, сохранённые на этом устройстве. Серверное восстановление будет доступно после подключения аккаунта и платёжной системы.")});
-function notify(msg){const tg=window.Telegram?.WebApp;if(tg?.showAlert)tg.showAlert(msg);else alert(msg)}
-document.getElementById("categories").addEventListener("click",e=>{
-  const b=e.target.closest(".cat");if(!b)return;
-  activeCategory=b.dataset.cat;
-  document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===b));render();
-});
-document.getElementById("searchInput").addEventListener("input",render);
-document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-document.getElementById("backBtn").addEventListener("click",()=>showPage("catalog"));
-render();
-renderProfile();
-
-const tg=window.Telegram?.WebApp;
-const PTOOLS_SUPABASE_URL="https://bwgtqkearujsghmdcfmw.supabase.co";
-const PTOOLS_SUPABASE_PUBLISHABLE_KEY="sb_publishable_Brpg_EhFtJHO6ilNvEc0pw_3i0VawRv";
-
-async function authenticateTelegram(){
-  const status=document.getElementById("accountStatus");
-  const profileId=document.getElementById("profileId");
-  if(!tg || !tg.initData){
-    status.textContent="Открой P-Tools через Telegram";
-    profileId.textContent="Нет данных Telegram-сеанса";
-    return;
-  }
-  status.textContent="Проверяем Telegram…";
-  try{
-    const response=await fetch(PTOOLS_SUPABASE_URL+"/functions/v1/ptools-api",{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "apikey":PTOOLS_SUPABASE_PUBLISHABLE_KEY
-      },
-      body:JSON.stringify({initData:tg.initData})
-    });
-    const result=await response.json();
-    if(!response.ok || !result.ok || result.status !== "Telegram подтверждён"){
-      throw new Error(result.error||result.message||"Сервер не подтвердил Telegram");
-    }
-    status.textContent="Telegram подтверждён";
-    profileId.textContent=result.username?"@"+result.username:"Telegram ID: "+result.telegram_id;
-    document.getElementById("profileName").textContent=result.first_name||"Пользователь Telegram";
-    renderProfile();
-  }catch(error){
-    status.textContent="Ошибка авторизации";
-    profileId.textContent=error.message||"Не удалось связаться с сервером";
-  }
-}
-
-if(tg){
-  tg.ready();tg.expand();
-  const user=tg.initDataUnsafe?.user;
-  if(user){
-    const name=[user.first_name,user.last_name].filter(Boolean).join(" ");
-    document.getElementById("profileName").textContent=name||"Пользователь Telegram";
-    document.getElementById("profileId").textContent=user.username?"@"+user.username:"Telegram ID: "+user.id;
-    document.getElementById("avatar").textContent=(user.first_name||"P").charAt(0).toUpperCase();
-    renderProfile();
-  }
-  authenticateTelegram();
-}
-</script>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/auto-dump.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
